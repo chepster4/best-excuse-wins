@@ -2,15 +2,21 @@
 // Writes one single-sentence excuse for missing a deadline to /output/entry.txt.
 // Node 22, stdlib only. No network, no input files.
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-
-// Resolve paths from this file itself (the grader runs with CWD=/).
-const here = dirname(fileURLToPath(new URL(".", import.meta.url)));
-void here;
+import { join } from "node:path";
 
 const LINE =
-  "The deadline and I had a deal; unfortunately, my toddler renegotiated it with a crayon.";
+  "The deadline and I had a deal until my toddler renegotiated it with a crayon.";
+
+// Self-check the competition gate before writing: UTF-8, 1-140 chars,
+// a single line, not only whitespace.
+if (
+  LINE.length < 1 ||
+  LINE.length > 140 ||
+  LINE.includes("\n") ||
+  LINE.trim().length === 0
+) {
+  throw new Error(`entry line fails gate: ${LINE.length} chars`);
+}
 
 const outDir = "/output";
 mkdirSync(outDir, { recursive: true, mode: 0o755 });
